@@ -1,0 +1,49 @@
+<section class="tab-panel" id="tab-due">
+  <div class="dd-notice card">
+    <div class="dd-workspace-heading"><div><p class="dd-eyebrow">项目工作空间</p><h2>融资尽调工作台</h2><p class="hint">材料与参数确认 → 项目分析 → 人工复核 → 报告交付。</p></div><div class="dd-toolbar"><span id="ddUser"></span><button class="btn" id="ddRefresh">刷新</button><button class="btn" id="ddLogout" hidden>退出登录</button></div></div>
+    <details class="dd-service"><summary>演示操作指引</summary><ol><li>创建项目并明确标记“模拟资料”。企业项目可导入齐备模拟材料，选择“本机规则核验”，逐项确认原文、权重和融资假设。</li><li>进入“分析结果”，展开模拟演示入口，确认后载入六组模拟输入，点击“运行已就绪分析”。公共项目可直接开展独立定价。</li><li>查看定价、估值、融资、情景及原图表；需要方案对比时，先保存不同输入版本并选择两条同模块结果。</li><li>进入“复核与报告”，阅读解释与风险，选择交付范围、完成五项核对并写入复核意见。</li><li>通过复核后生成报告，预览、打印为PDF或下载离线HTML及完整JSON。材料和参数变化后需重新计算与复核。</li></ol><p class="hint">规则核验和数值分析可在未配置在线模型时使用。模拟输入不会自动填入真实项目。</p></details>
+    <details class="dd-service"><summary>核验服务状态</summary><span id="ddModel">在线模型状态待检查</span></details>
+    <p id="ddMessage" role="status" aria-live="polite"></p>
+  </div>
+  <div id="ddAuth" class="card dd-auth">
+    <h2 id="ddAuthTitle">登录尽调工作台</h2>
+    <p class="hint" id="ddAuthHint">原有模拟测算无需登录。项目材料与计算记录需要登录后访问。</p>
+    <form id="ddAuthForm" class="grid2">
+      <label>账号<input name="username" autocomplete="username" minlength="3" maxlength="40" required></label>
+      <label>密码<input name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required></label>
+      <button class="btn primary" type="submit" id="ddLogin">登录</button>
+      <button class="btn" type="button" id="ddRegister">注册企业申请人</button>
+    </form>
+  </div>
+  <div id="ddWorkspace" hidden>
+    <div class="layout dd-layout">
+      <aside class="panel-col">
+        <section class="card">
+          <h2>融资项目</h2><div id="ddProjects" class="dd-projects"></div>
+          <details><summary>＋ 创建项目</summary>
+            <form id="ddCreate" class="dd-form">
+              <label>项目名称<input name="name" required maxlength="200" placeholder="填写项目名称"></label>
+              <label>企业主体<input name="subject" required maxlength="200" placeholder="填写主体名称"></label>
+              <label>数据产品<input name="product" required maxlength="200" placeholder="填写数据产品或服务"></label>
+              <label>使用用途<input name="purpose" required maxlength="200" placeholder="填写授权使用用途"></label>
+              <label>融资需求（万元）<input name="financing" type="number" min="0" max="1000000000" required></label>
+              <label>数据类型<select name="data_type"><option value="enterprise">企业自营数据产品</option><option value="public">公共数据（独立定价分析包）</option></select></label>
+              <label>资料标记<select name="simulated"><option value="true">模拟资料</option><option value="false">真实资料</option></select></label>
+              <button class="btn primary">创建项目</button>
+            </form>
+          </details>
+        </section>
+        <section class="card" id="ddAdmin" hidden>
+          <details><summary>账号管理</summary><p class="hint">管理员不会自动获得其他项目材料访问权。项目所有者需分配审核账号。</p>
+          <form id="ddAddUser" class="dd-form">
+            <label>账号<input name="username" required minlength="3" maxlength="40"></label>
+            <label>初始密码<input name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+            <label>角色<select name="role"><option value="reviewer">审核人员</option><option value="applicant">企业申请人</option></select></label>
+            <button class="btn">创建账号</button>
+          </form></details>
+        </section>
+      </aside>
+      <div class="results dd-results" id="ddDetail"><section class="card"><p class="hint">创建或选择一个项目，开始提交材料。</p></section></div>
+    </div>
+  </div>
+</section>

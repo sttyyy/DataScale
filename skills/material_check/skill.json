@@ -1,0 +1,25 @@
+{
+  "id": "material_check",
+  "title": "材料核验",
+  "version": "2.0.0",
+  "roles": [
+    "admin",
+    "reviewer"
+  ],
+  "tools": [
+    "get_analysis_readiness",
+    "extract_parameter_candidates",
+    "read_project_evidence",
+    "search_project_rules",
+    "read_saved_results",
+    "read_verified_handoffs"
+  ],
+  "applicability": "有当前材料或需定位缺项",
+  "human_gates": [
+    "参数采用",
+    "人工复核",
+    "报告交付"
+  ],
+  "inputs": "本项目当前材料、输入版本及所选模块",
+  "outputs": "候选或保存的结果ID与已核验专业交接"
+}

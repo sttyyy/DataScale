@@ -1,0 +1,9 @@
+{
+  "name": "datascale-project-workspace",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"build": "tsc --noEmit && vite build"},
+  "dependencies": {"react": "19.3.0", "react-dom": "19.3.0", "antd": "6.6.5"},
+  "devDependencies": {"typescript": "5.9.3", "@types/react": "19.2.14", "@types/react-dom": "19.2.3", "vite": "8.3.4"}
+}

@@ -1,0 +1,121 @@
+/* Keep the existing theme and chart layouts. Scope new styles to the project workflow. */
+#tab-due .dd-notice{margin:0 0 16px}#tab-due .dd-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#tab-due #ddMessage{margin-top:10px;white-space:pre-wrap;color:var(--primary)}#tab-due #ddMessage.dd-error{color:var(--warn)}
+#tab-due .dd-auth{max-width:760px;margin:30px auto}#tab-due .dd-auth .grid2{margin-top:20px}
+#tab-due .dd-projects{display:grid;gap:8px;margin:12px 0}#tab-due .dd-project{display:block;text-align:left;white-space:normal;width:100%}
+#tab-due .dd-project.selected{border-color:var(--primary)}#tab-due .dd-form{display:grid;gap:12px;margin-top:12px}
+#tab-due .dd-form label{display:grid;gap:5px}#tab-due details{margin:10px 0}#tab-due summary{cursor:pointer;color:var(--primary);padding:6px 0}
+#tab-due .dd-results{display:flex;flex-direction:column;gap:16px;min-width:0}#tab-due .dd-results>.card{width:100%;margin:0}
+#tab-due .dd-table{overflow:auto;max-height:470px}#tab-due .dd-table table{min-width:600px}#tab-due td{text-align:left;vertical-align:top;white-space:normal}
+#tab-due .dd-evidence{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0;scroll-margin-top:150px}
+#tab-due .dd-evidence:target{border-color:var(--primary)}#tab-due .dd-evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.8;margin-top:8px;max-height:230px;overflow:auto}
+#tab-due .dd-stale{opacity:.65}#tab-due .dd-risk{border-left:3px solid var(--warn);padding:9px 12px;margin:8px 0;background:var(--soft)}
+#tab-due .dd-risk.info{border-left-color:var(--accent)}#tab-due .dd-check{display:flex;gap:8px;align-items:center}#tab-due .dd-check input{width:auto}
+#tab-due .dd-params{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tab-due .dd-params label{display:grid;gap:4px}
+#tab-due .dd-params small{color:var(--muted)}#tab-due input,#tab-due select,#tab-due textarea{width:100%}#tab-due button:disabled{opacity:.5;cursor:wait}
+#tab-due a{color:var(--primary)}#tab-due .dd-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+#tab-due .dd-json{white-space:pre-wrap;overflow-wrap:anywhere;max-height:500px;overflow:auto;font-size:12px}
+#tab-due .dd-kpis .v{font-size:25px}#tab-due [hidden]{display:none!important}#tab-due textarea{min-height:70px;resize:vertical}
+@media(max-width:850px){#tab-due .dd-layout{display:block}#tab-due .panel-col{width:100%;max-width:none}#tab-due .dd-params{grid-template-columns:1fr}#tab-due .dd-kpis{grid-template-columns:1fr}}
+#tab-due .dd-layout{display:grid;grid-template-columns:230px minmax(0,1fr) 250px;align-items:start;gap:18px}
+#tab-due .dd-layout>.panel-col{width:auto}#tab-due .da-assistant{position:sticky;top:calc(var(--ds-topbar-height,78px) + 62px);max-height:calc(100vh - var(--ds-topbar-height,78px) - 82px);overflow:auto}
+#tab-due .da-modules{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#tab-due .da-modules small{display:block;font-size:11px;font-weight:400;margin-top:4px}
+#tab-due .da-context{color:var(--primary);padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#tab-due .da-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#tab-due .da-charts canvas{height:290px;width:100%}
+#tab-due .da-charts .card{min-width:0;margin:0}#tab-due .da-caption{font-size:15px;line-height:1.8}#tab-due #daPayload{font-family:Consolas,monospace;min-height:200px}
+#tab-due #daProgress p{border-bottom:1px solid var(--line);padding:10px 0;line-height:1.7}#tab-due #daProgress small{color:var(--muted)}
+#tab-due .dd-toolbar .btn{width:auto;flex:none}#tab-due .da-modules .btn{width:auto;flex:1 1 110px;min-width:100px;padding:10px}
+#tab-due .dd-toolbar select{width:auto;max-width:100%}
+@media(max-width:1400px){#tab-due .dd-layout{grid-template-columns:180px minmax(0,1fr) 200px;gap:12px}}
+@media(max-width:1100px){#tab-due .dd-layout{grid-template-columns:180px minmax(0,1fr)}#tab-due .da-assistant{position:static;grid-column:2}}
+@media(max-width:900px){#tab-due .dd-layout{display:block}#tab-due .da-charts{grid-template-columns:1fr}#tab-due .da-assistant{margin-top:18px}}
+@media print{
+  body[data-ds-mode="project"] .tab-panel{display:none!important}
+  body[data-ds-mode="project"] #tab-due.active{display:block!important}
+  body[data-ds-mode="project"] #tab-due .dd-layout{display:block}
+  body[data-ds-mode="project"] #ddDetail>*:not(#ddAnalysis),body[data-ds-mode="project"] #tab-due .dd-notice,
+  body[data-ds-mode="project"] #tab-due .da-assistant,body[data-ds-mode="project"] #ddAnalysis details,
+  body[data-ds-mode="project"] #daModules{display:none!important}
+  body[data-ds-mode="project"] .da-charts .card{color:#111;background:#fff}
+}
+
+/* Project workspace: one main task at a time, with optional research modules. */
+#tab-due .dd-layout{grid-template-columns:220px minmax(0,1fr);gap:24px}
+#tab-due .dd-workspace-heading,#tab-due .da-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}
+#tab-due .dd-workspace-heading h2{font-size:24px;margin:4px 0 8px}
+#tab-due .dd-workspace-heading .dd-toolbar{margin:0}
+#tab-due #ddMessage:empty{display:none}
+#tab-due .dd-project-header{padding:18px 22px}
+#tab-due .dd-project-header>p{margin:8px 0}
+#tab-due .dd-eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin:0}
+#tab-due .dd-notice{box-shadow:none;border-color:var(--line)}
+#tab-due .dd-service{font-size:12px;margin-bottom:0}
+#tab-due .dd-project-header h2{font-size:22px}
+#tab-due .dd-project-header>.hint{display:none}
+#tab-due .dd-members{font-size:12px}
+#tab-due .dd-project.selected{border-color:var(--primary);box-shadow:inset 3px 0 0 var(--primary)}
+#tab-due .dd-project{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:14px;margin-top:0}
+#tab-due .dd-project small{display:block;color:var(--muted);font-weight:400;font-size:11px;line-height:1.7;margin-top:5px}
+#tab-due .dd-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 22px}
+#tab-due .dd-stages button{display:grid;grid-template-columns:24px 1fr;gap:3px 8px;text-align:left;color:var(--muted);border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:15px 12px;cursor:pointer;font:inherit}
+#tab-due .dd-stages button span{grid-row:span 2;font-size:11px;color:var(--muted);padding-top:3px}
+#tab-due .dd-stages button b{font-size:14px;color:var(--ink)}
+#tab-due .dd-stages button small{font-size:11px;line-height:1.5}
+#tab-due .dd-stages button.selected{border-color:var(--primary);background:var(--soft);box-shadow:inset 0 -3px 0 var(--primary)}
+#tab-due [data-stage-panel]>.card{margin-bottom:18px}
+#tab-due .dd-execution-details>.card{border:0;box-shadow:none;margin:0;padding:12px 0}
+#tab-due fieldset{border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:16px;min-width:0}
+#tab-due legend{font-size:13px;color:var(--ink);font-weight:600;padding:0 8px}
+#tab-due .dd-confirmed{padding:12px 16px;background:var(--soft);border-left:3px solid var(--ok);color:var(--ok)}
+#tab-due .da-heading h2{font-size:20px;margin:0 0 6px}
+#tab-due .da-heading .hint{margin:0}
+#tab-due .da-heading .btn{width:auto;margin:0}
+#tab-due .da-result-toolbar{padding-bottom:18px;border-bottom:1px solid var(--line)}
+#tab-due .da-result-toolbar .btn{font-size:12px;padding:8px 12px;margin:0;border:1px solid var(--line);background:transparent;color:var(--ink)}
+#tab-due .da-families{display:flex;gap:24px;margin-top:20px;border-bottom:1px solid var(--line)}
+#tab-due .da-families button{border:0;border-bottom:2px solid transparent;padding:12px 2px;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer}
+#tab-due .da-families button.selected{border-bottom-color:var(--primary);color:var(--primary)}
+#tab-due .da-modules{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+#tab-due .da-module{flex:1 1 125px;max-width:210px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+#tab-due .da-module.selected{border-color:var(--primary);background:var(--soft)}
+#tab-due .da-module b{font-size:13px}#tab-due .da-module small{color:var(--muted)}
+#tab-due .da-empty{padding:30px;border:1px dashed var(--line);background:var(--soft);border-radius:12px;margin:20px 0}
+#tab-due .da-empty h3{font-size:20px;margin:12px 0}#tab-due .da-empty p{line-height:1.8}
+#tab-due .da-empty .btn{width:auto;min-width:150px}
+#tab-due #daConfigDetails{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:18px 0}
+#tab-due .da-entry{position:relative;border-bottom:1px solid var(--line);padding:12px 0 20px;margin-bottom:12px}
+#tab-due .da-remove{border:0;background:none;color:var(--warn);font:inherit;font-size:12px;cursor:pointer;margin-top:10px}
+#tab-due .da-entry-list{grid-column:1 / -1;min-width:0}
+#tab-due .da-charts.da-single{grid-template-columns:minmax(0,1fr)}
+#tab-due .da-charts.da-single canvas{height:320px}
+#tab-due .da-entry-list>.btn{width:auto;padding:8px 16px;font-size:12px}
+#tab-due .da-compare-options{max-height:350px;overflow:auto;display:grid;gap:12px}
+#tab-due .da-compare-options small{display:block;color:var(--muted);font-size:11px}
+#tab-due .dd-form .dd-check{display:flex;align-items:center}
+#tab-due .dd-form .dd-check input{width:16px;flex:none}
+#tab-due .dd-params input,#tab-due .dd-params select{min-width:0}
+@media(max-width:1150px){#tab-due .dd-layout{grid-template-columns:185px minmax(0,1fr);gap:16px}#tab-due .dd-stages{gap:6px}#tab-due .dd-stages button{padding:12px 8px}}
+@media(max-width:900px){#tab-due .dd-layout{display:block}#tab-due .dd-layout>.panel-col{position:static;margin-bottom:18px}#tab-due .dd-projects{display:flex;flex-wrap:wrap}#tab-due .dd-project{flex:1 1 160px}#tab-due .dd-stages{grid-template-columns:1fr 1fr}#tab-due .dd-workspace-heading{align-items:flex-start;flex-direction:column;gap:0}#tab-due .da-heading{flex-wrap:wrap}#tab-due .da-families{gap:14px}#tab-due .da-families button{font-size:12px}}
+@media print{
+  body[data-ds-mode="project"] #ddDetail>.dd-project-header,body[data-ds-mode="project"] .dd-stages,body[data-ds-mode="project"] [data-stage-panel]:not(#ddStageanalysis){display:none!important}
+  body[data-ds-mode="project"] #ddDetail>#ddStageanalysis{display:block!important}
+  body[data-ds-mode="project"] .da-families,body[data-ds-mode="project"] .da-heading>.btn,body[data-ds-mode="project"] .da-result-toolbar{display:none!important}
+}
+#tab-due .dd-stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tab-due .dr-explanations details{margin:10px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px}
+#tab-due .dr-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#tab-due .dr-facts>div{padding:10px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere}
+#tab-due .dr-facts small,#tab-due .dr-facts b{display:block}
+#tab-due .dr-facts small{color:var(--muted)}
+#tab-due .dr-scope{display:flex;flex-wrap:wrap;gap:10px 24px}
+#tab-due .dr-review-record,#tab-due .dr-issue{padding:18px;background:var(--soft);border-radius:10px;margin:16px 0}
+#tab-due .dr-review-record p{white-space:pre-wrap}
+#tab-due .dr-report{display:flex;justify-content:space-between;align-items:center;gap:15px;border-top:1px solid var(--line);padding:16px 0}
+#tab-due .dr-report small{display:block;color:var(--muted)}
+#tab-due .da-demo{border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:12px 0}
+@media(max-width:900px){#tab-due .dd-stages{grid-template-columns:repeat(2,minmax(0,1fr))}#tab-due .dr-report{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){#tab-due .dr-facts{grid-template-columns:1fr}}
+#tab-due .dd-form .dd-check{flex-direction:row;align-items:flex-start;gap:8px;text-align:left}
+#tab-due .dd-form .dd-check input{width:auto;flex:none;margin-top:3px}
+#tab-due #drReviewEdit{margin:18px 0}
+#tab-due #drReviewEdit[open]>summary{margin-bottom:15px}

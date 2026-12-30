@@ -1,0 +1,27 @@
+{
+  "id": "pricing_analysis",
+  "title": "公共数据定价",
+  "version": "2.0.0",
+  "roles": [
+    "admin",
+    "reviewer"
+  ],
+  "tools": [
+    "get_analysis_readiness",
+    "run_analysis_modules",
+    "read_analysis_results",
+    "collaborate_specialists",
+    "read_project_evidence",
+    "search_project_rules",
+    "read_saved_results",
+    "read_verified_handoffs"
+  ],
+  "applicability": "已确认来源的公共定价输入",
+  "human_gates": [
+    "参数采用",
+    "人工复核",
+    "报告交付"
+  ],
+  "inputs": "本项目当前材料、输入版本及所选模块",
+  "outputs": "候选或保存的结果ID与已核验专业交接"
+}

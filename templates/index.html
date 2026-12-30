@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数衡 DataScale · 数据资产价值评估与融资服务平台</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/workflow.css">
+<style>
+/* ===== 启动封面（V3.14）===== */
+.splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(900px 620px at 50% 38%,#12304F 0%,#0A1A30 42%,#050C16 100%);
+  transition:opacity .65s ease}
+.splash:before{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(2px 2px at 18% 22%,rgba(240,208,138,.55),transparent),
+  radial-gradient(1.6px 1.6px at 78% 18%,rgba(224,242,254,.5),transparent),
+  radial-gradient(1.6px 1.6px at 32% 78%,rgba(229,184,75,.45),transparent),
+  radial-gradient(2px 2px at 86% 66%,rgba(63,208,240,.45),transparent),
+  radial-gradient(1.4px 1.4px at 58% 8%,rgba(224,242,254,.4),transparent);
+  animation:twinkle 5s ease-in-out infinite alternate}
+.splash:after{content:"";position:absolute;width:min(76vw,680px);height:min(76vw,680px);border-radius:50%;
+  border:1px solid rgba(229,184,75,.10);box-shadow:0 0 80px rgba(63,208,240,.045),inset 0 0 80px rgba(229,184,75,.035);
+  animation:orbitPulse 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{from{opacity:.5}to{opacity:1}}
+@keyframes orbitPulse{0%,100%{transform:scale(.91) rotate(-8deg);opacity:.48}50%{transform:scale(1.04) rotate(8deg);opacity:.9}}
+.splash.hide{opacity:0;pointer-events:none}
+.splash-inner{position:relative;z-index:1;text-align:center;padding:28px;animation:splashRise .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes splashRise{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.splash-mark{width:104px;height:104px;margin:0 auto 18px;display:block;overflow:visible;
+  filter:drop-shadow(0 0 18px rgba(229,184,75,.55));animation:markFloat 3.2s ease-in-out .9s infinite}
+@keyframes markFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.splash-mark .mark-line{stroke-dasharray:90;stroke-dashoffset:90;animation:markDraw 1.15s ease-out .18s forwards}
+.splash-mark .mark-node{transform-box:fill-box;transform-origin:center;transform:scale(0);animation:nodeBloom .42s cubic-bezier(.2,1.55,.5,1) forwards}
+.splash-mark .mark-node:nth-of-type(3){animation-delay:.72s}.splash-mark .mark-node:nth-of-type(4){animation-delay:.82s}
+@keyframes markDraw{to{stroke-dashoffset:0}}
+@keyframes nodeBloom{to{transform:scale(1)}}
+.splash-title{font-size:46px;font-weight:800;letter-spacing:8px;margin:0;
+  background:linear-gradient(92deg,#F4DEA6,#ffffff 45%,#E5B84B);
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;animation:titleReveal .8s ease .58s forwards}
+@keyframes titleReveal{from{opacity:0;letter-spacing:15px;filter:blur(5px)}to{opacity:1;letter-spacing:8px;filter:blur(0)}}
+.splash-sub{margin:12px 0 0;font-size:15px;letter-spacing:3px;color:#cbd5e1;opacity:0;animation:softReveal .65s ease .82s forwards}
+.splash-rule{width:230px;height:1px;margin:20px auto;background:linear-gradient(90deg,transparent,rgba(229,184,75,.85),transparent);
+  transform:scaleX(0);animation:ruleReveal .7s ease .72s forwards}
+@keyframes ruleReveal{to{transform:scaleX(1)}}
+@keyframes softReveal{to{opacity:1}}
+.splash-ver{margin:0;font-size:12.5px;letter-spacing:1.5px;color:#93a7c4;opacity:0;animation:softReveal .65s ease 1s forwards}
+.splash-btn{margin-top:30px;padding:11px 42px;font-size:15px;letter-spacing:3px;color:#e0f2fe;cursor:pointer;font-family:inherit;
+  background:linear-gradient(180deg,rgba(229,184,75,.22),rgba(229,184,75,.08));
+  border:1px solid rgba(229,184,75,.65);border-radius:30px;transition:all .28s ease;opacity:0;animation:softReveal .65s ease 1.12s forwards}
+.splash-btn:hover{background:linear-gradient(180deg,rgba(229,184,75,.42),rgba(229,184,75,.18));
+  border-color:#E5B84B;box-shadow:0 0 26px rgba(229,184,75,.45);transform:translateY(-1px)}
+@media print{.splash{display:none!important}}
+@media (prefers-reduced-motion:reduce){.splash:before,.splash:after,.splash-inner,.splash-mark,.splash-mark .mark-line,
+  .splash-mark .mark-node,.splash-title,.splash-sub,.splash-rule,.splash-ver,.splash-btn{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;stroke-dashoffset:0!important}}
+</style>
+<style>
+/* ===== 打印优化（V3.14）：Ctrl+P 直接输出测算报告版式 ===== */
+@media print{
+  .topbar-actions,.tabs,.toolbar,.ex,.prod-head span,.btn,.chip{display:none!important}
+  body{background:#fff}
+  .layout{display:block}
+  .panel-col{display:none!important}
+  .results{display:block!important}
+  .card{break-inside:avoid;page-break-inside:avoid;box-shadow:none;border:1px solid #cbd5e1;margin:10px 0}
+  .card.chart canvas{max-width:100%;height:auto}
+  header.topbar{border-bottom:2px solid #1e3a8a}
+  header.topbar h1{font-size:16px}
+  table{font-size:11px}
+  .tab-panel{display:none!important}
+  .tab-panel.active{display:block!important}
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23F0D08A%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23E5B84B%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20x%3D%221.5%22%20y%3D%221.5%22%20width%3D%2261%22%20height%3D%2261%22%20rx%3D%2215%22%20fill%3D%22%230b1d3a%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M32%209%20L40%2017%20L32%2025%20L24%2017%20Z%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M32%2025%20V47%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M14%2036%20Q32%2030%2050%2036%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2236%22%20r%3D%223%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2236%22%20r%3D%223%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M14%2036%20V45%20M50%2036%20V45%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2250%22%20r%3D%224.2%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.4%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%224.2%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%222.4%22%2F%3E%3Cpath%20d%3D%22M24%2055%20H40%22%20stroke%3D%22url%28%23g%29%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body class="dark">
+<script>/* V3.18：默认深空金主题，最早生效（若用户曾选浅色则尊重其偏好） */
+(function(){try{var p=localStorage.getItem('pd_prefs');if(p){var o=JSON.parse(p);if(o&&o.theme==='light'){document.body.className='';}}}catch(e){}})();</script>
+<div id="splash" class="splash">
+  <div class="splash-inner">
+    <svg class="splash-mark" viewBox="0 0 64 64" fill="none" aria-label="数衡 DataScale 标志">
+      <defs>
+        <linearGradient id="dsg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F0D08A"/><stop offset="1" stop-color="#E5B84B"/>
+        </linearGradient>
+      </defs>
+      <g stroke="url(#dsg2)" stroke-linecap="round">
+        <path d="M32 8 L40 16 L32 24 L24 16 Z" fill="url(#dsg2)" stroke="none"/>
+        <path class="mark-line" d="M32 24 V47" stroke-width="3"/>
+        <path class="mark-line" d="M15 35 Q32 29 49 35" stroke-width="3"/>
+        <circle class="mark-node" cx="15" cy="35" r="3" fill="url(#dsg2)" stroke="none"/>
+        <circle class="mark-node" cx="49" cy="35" r="3" fill="url(#dsg2)" stroke="none"/>
+        <path class="mark-line" d="M15 35 V44 M49 35 V44" stroke-width="2"/>
+        <circle class="mark-node" cx="15" cy="49" r="4.4" stroke-width="2.6"/>
+        <circle class="mark-node" cx="49" cy="49" r="4.4" stroke-width="2.6"/>
+        <path class="mark-line" d="M24 56 H40" stroke-width="3"/>
+      </g>
+    </svg>
+    <h1 class="splash-title">数衡 DataScale</h1>
+    <p class="splash-sub">公共数据资源授权运营 · 智能定价平台</p>
+    <div class="splash-rule"></div>
+    <p class="splash-ver">V3.18 · 成本归集 · 价值评估 · 入表测算 · 质押融资　·　Data Asset Valuation &amp; Financing</p>
+    <button class="splash-btn" id="splashEnter">进 入 平 台</button>
+  </div>
+</div>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" title="数衡 DataScale">
+      <svg viewBox="0 0 64 64" width="34" height="34" fill="none" aria-label="数衡 DataScale 标志">
+        <path d="M32 8 L40 16 L32 24 L24 16 Z" fill="currentColor"/>
+        <path d="M32 24 V47" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <path d="M15 35 Q32 29 49 35" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="15" cy="35" r="3" fill="currentColor"/>
+        <circle cx="49" cy="35" r="3" fill="currentColor"/>
+        <path d="M15 35 V44 M49 35 V44" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="15" cy="49" r="4.4" stroke="currentColor" stroke-width="2.6"/>
+        <circle cx="49" cy="49" r="4.4" stroke="currentColor" stroke-width="2.6"/>
+        <path d="M24 56 H40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <div>
+      <h1>数衡 DataScale · 数据资产价值评估与融资服务平台</h1>
+      <p class="sub">DataScale 数衡 · Data Asset Valuation &amp; Financing Service Platform · V3.18</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <select class="tpl-select" id="templateSel" title="内置真实算例（依据各地公开定价机制）">
+      <option value="default">真实算例：通用演示（5 产品）</option>
+      <option value="jiangxi">真实算例：江西模式（国债+6%）</option>
+      <option value="fujian">真实算例：福建模式（分项收费）</option>
+      <option value="shanghai">真实算例：上海模式（数元计量）</option>
+      <option value="hunan">真实算例：湖南模式（收益分配）</option>
+    </select>
+    <span class="clock-top" id="clockTop" title="实时时间">--:--:--</span>
+    <button class="tb-btn" id="importBtn" title="一键导入数据">📥 导入</button>
+    <button class="tb-btn" id="exportBtn" title="导出计算结果">⬇ 导出</button>
+    <button class="tb-btn" id="themeBtn" title="切换主题">🌙 深色</button>
+    <button class="tb-btn" id="settingsBtn" title="偏好设置与记忆">⚙ 设置</button>
+    <button class="tb-btn solid" id="printBtn" title="打印/导出PDF报告">🖨 报告</button>
+    <span class="status" id="status">就绪</span>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="workbench">📊 价值评估工作台</button>
+  <button class="tab" data-tab="due">📋 融资尽调项目</button>
+  <button class="tab" data-tab="val">🧮 三法估值</button>
+  <button class="tab" data-tab="screen">🖥 数据大屏</button>
+  <button class="tab" data-tab="sandbox">🎛 政策沙盘</button>
+  <button class="tab" data-tab="bench">🏛 行业基准</button>
+  <button class="tab" data-tab="scan">📈 情景扫描</button>
+  <button class="tab" data-tab="compare">📐 方案对比</button>
+  <button class="tab" data-tab="inspect">🔬 模型检验</button>
+  <button class="tab" data-tab="asset">📒 数据资产入表</button>
+  <button class="tab" data-tab="pledge">💰 质押融资测算</button>
+  <button class="tab" data-tab="about">ℹ️ 关于平台</button>
+</nav>
+<p id="dsSourceContext" class="hint" style="margin:8px 26px">浏览器探索预览 · 使用本机参数；项目结果见「融资尽调项目」</p>
+{% include 'workflow.html' %}
+
+<section class="tab-panel" id="tab-val">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>🧮 数据资产价值评估（三方法）</h2>
+        <p class="hint" style="margin-bottom:10px">依据中评协《数据资产评估指导意见》（中评协〔2023〕17 号）与 GB/T 46353-2025，对数据资产分别用<b>成本法 / 收益法 / 市场法</b>测算，并按权重给出综合评估值；每个参数保留依据，可复算。</p>
+        <h3 style="font-size:13px;margin:12px 0 6px;color:var(--primary)">成本法</h3>
+        <div class="grid2">
+          <label>重置成本(万元)<input type="number" id="v_rc" step="10" value="600"></label>
+          <label>成新率(%)<input type="number" id="v_rate" step="1" value="70"></label>
+        </div>
+        <h3 style="font-size:13px;margin:12px 0 6px;color:var(--primary)">收益法</h3>
+        <div class="grid2">
+          <label>年净收益(万元)<input type="number" id="v_a" step="10" value="180"></label>
+          <label>折现率(%)<input type="number" id="v_r" step="0.5" value="10"></label>
+          <label>收益期(年)<input type="number" id="v_n" step="1" value="5"></label>
+          <label>年增长率(%)<input type="number" id="v_g" step="0.5" value="0"></label>
+        </div>
+        <h3 style="font-size:13px;margin:12px 0 6px;color:var(--primary)">市场法</h3>
+        <div class="grid2">
+          <label>可比单价(万元/单位)<input type="number" id="v_p" step="0.1" value="1.5"></label>
+          <label>可比数量(单位)<input type="number" id="v_q" step="10" value="300"></label>
+          <label>可比性调整系数<input type="number" id="v_k" step="0.05" value="1.0"></label>
+        </div>
+        <h3 style="font-size:13px;margin:12px 0 6px;color:var(--primary)">综合权重</h3>
+        <div class="grid2">
+          <label>成本法权重<input type="number" id="v_w1" step="0.05" value="0.3"></label>
+          <label>收益法权重<input type="number" id="v_w2" step="0.05" value="0.4"></label>
+          <label>市场法权重<input type="number" id="v_w3" step="0.05" value="0.3"></label>
+          <label>　<button class="btn primary" id="valRun" style="width:100%">▶ 三法测算</button></label>
+        </div>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="kpis" id="valKpis"></div>
+      <div class="card chart" style="margin-top:16px"><div class="ch-head"><h3>图 三法估值与综合评估值</h3><span class="hint">单位：万元</span></div><canvas id="chartVal"></canvas></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 三法测算过程与依据</h3></div><div id="valTable"></div></div>
+    </section>
+  </div>
+</section>
+
+<section class="tab-panel" id="tab-pledge">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>💰 数据资产质押融资测算</h2>
+        <p class="hint" style="margin-bottom:10px">面向银行与金融机构：测算<b>可质押价值、可融资金额与覆盖率</b>，并给出压力情景与贷后价值监测指标。平台<b>不做信贷决策、不做资金撮合</b>，仅提供价值测算与监测口径。</p>
+        <div class="grid2">
+          <label>数据资产评估价值(万元)<input type="number" id="pl_v" step="10" value="500"></label>
+          <label>质押率(%)<input type="number" id="pl_ratio" step="5" value="60"></label>
+          <label>融资期限(年)<input type="number" id="pl_years" step="1" value="1"></label>
+          <label>融资利率(%)<input type="number" id="pl_rate" step="0.5" value="5"></label>
+          <label>最低覆盖率要求(%)<input type="number" id="pl_cov" step="10" value="150"></label>
+          <label>预警线(%)<input type="number" id="pl_warn" step="5" value="120"></label>
+          <label>压力情景一：价值跌幅(%)<input type="number" id="pl_s1" step="5" value="20"></label>
+          <label>压力情景二：价值跌幅(%)<input type="number" id="pl_s2" step="5" value="35"></label>
+          <label>　<button class="btn primary" id="plRun" style="width:100%">▶ 测算质押融资</button></label>
+        </div>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="kpis" id="plKpis"></div>
+      <div class="card chart" style="margin-top:16px"><div class="ch-head"><h3>图 评估价值 / 可质押价值 / 可融资额 / 预警线</h3><span class="hint">单位：万元</span></div><canvas id="chartPledge"></canvas></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 压力情景与覆盖率矩阵</h3></div><div id="plTable"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 贷后价值监测指标</h3></div><div id="plMonitor"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 数据大屏（V3.18 · 指标驾驶舱） ============ -->
+<section class="tab-panel" id="tab-screen">
+  <div class="ds-wrap">
+    <div class="ds-top">
+      <div class="ds-title"><span class="ds-dot"></span>运营定价监控中心 · DataScale Ops Board</div>
+      <div class="ds-meta">
+        <span class="ds-scene" id="dsScene">—</span>
+        <span class="ds-upd" id="dsUpd">数据更新 —</span>
+        <span class="ds-date" id="dsDate">—</span>
+        <span class="ds-clock" id="dsClock">--:--:--</span>
+      </div>
+    </div>
+
+    <div class="ds-kpis" id="dsKpis"></div>
+
+    <div class="ds-grid">
+      <div class="ds-card"><h4>六维健康度</h4><canvas id="dsRadar"></canvas></div>
+      <div class="ds-card"><h4>分类指标指数</h4><div class="ds-class" id="dsClass"></div></div>
+      <div class="ds-card"><h4>收入达成结构</h4><canvas id="dsStack"></canvas></div>
+      <div class="ds-card"><h4>敏感性 · ±20% 扰动</h4><canvas id="dsTornado"></canvas></div>
+      <div class="ds-card"><h4>多期收入预测</h4><canvas id="dsLine"></canvas></div>
+      <div class="ds-card"><h4>政策参数三档对比</h4><canvas id="dsCompare"></canvas></div>
+    </div>
+
+    <div class="ds-legend">
+      <span class="lg"><i style="background:#34d399"></i>健康 ≥78</span>
+      <span class="lg"><i style="background:#3FD0F0"></i>正常 58–78</span>
+      <span class="lg"><i style="background:#fbbf24"></i>关注 40–58</span>
+      <span class="lg"><i style="background:#f87171"></i>预警 &lt;40</span>
+      <span class="lg"><i style="background:#E5B84B"></i>本期 / 收入</span>
+      <span class="lg"><i style="background:#94A3B8"></i>利润 / 进取档</span>
+      <span class="lg"><i style="background:#fbbf24"></i>基准线 / 准许收入</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 工作台 ============ -->
+<section class="tab-panel active" id="tab-workbench">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>① 数据资产（数据产品）</h2>
+        <div class="prod-head">名称 / 变动成本(万元) / 基准价(元·条) / 预期用量(万条) / 五维打分(1–5)　<span style="color:var(--primary);cursor:pointer" id="quickImport">📥 一键导入</span></div>
+        <div id="productList"></div>
+        <button class="btn ghost" id="addProduct">＋ 添加产品</button>
+      </section>
+      <section class="card">
+        <h2>② 全局参数</h2>
+        <label style="margin-bottom:10px">行业场景（一键应用行业默认参数、科目词库与合规要点）
+          <select id="indSel">
+            <option value="">— 通用（未限定行业） —</option>
+            <option value="finance">金融（银行/保险/征信）</option>
+            <option value="healthcare">医疗健康</option>
+            <option value="transport">交通物流</option>
+            <option value="government">政务公共数据</option>
+            <option value="ecommerce">电商零售</option>
+            <option value="energy">能源工业</option>
+            <option value="research">科研数据</option>
+          </select>
+        </label>
+        <button class="btn ghost" id="indAuto" style="margin-top:8px;width:100%">🎯 情景识别（根据产品与凭证自动匹配行业）</button>
+        <p class="hint" id="indMsg" style="margin-top:6px">选择行业后自动填入该行业的弹性／风险补偿／摊销年限等默认参数，并启用行业专属科目识别词库；所有参数仍可手工调整。</p>
+        <div class="grid2">
+          <label>共用固定成本(万元)<input type="number" id="shared_cost" step="10"></label>
+          <label>协同优惠(万元)<input type="number" id="synergy" step="1"></label>
+          <label>受监管资产基础 RAB(万元)<input type="number" id="RAB" step="100"></label>
+          <label>10年期国债收益率<input type="number" id="r_f" step="0.001"></label>
+          <label>风险补偿 δ（0–0.06）<input type="number" id="delta" step="0.01" min="0" max="0.06"></label>
+          <label>综合税率<input type="number" id="tax_rate" step="0.01"></label>
+          <label>组合赋权系数 α（AHP占比）<input type="number" id="alpha" step="0.1" min="0" max="1"></label>
+          <label>场景创新系数（0.8–1.0）<input type="number" id="svc_scen" step="0.05" min="0.5" max="1.5" placeholder="1"></label>
+          <label>复杂度系数（1.0–2.0）<input type="number" id="svc_cplx" step="0.05" min="0.5" max="2.5" placeholder="1"></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>⚖ 价值维度权重（AHP）</h2>
+        <div class="grid2" id="wBox"></div>
+        <p class="hint" id="wMsg" style="margin-top:8px"></p>
+      </section>
+      <section class="card">
+        <h2>③ 阶梯计费 / 两部制</h2>
+        <div class="grid2">
+          <label>阶梯上界（逗号分隔）<input type="text" id="tier_edges"></label>
+          <label>各阶梯单价（逗号分隔）<input type="text" id="tier_prices"></label>
+          <label>年固定费(万元)<input type="number" id="tp_fixed" step="1" placeholder="0"></label>
+          <label>含免费额度(万条)<input type="number" id="tp_free" step="100" placeholder="0"></label>
+        </div>
+        <p class="hint" id="twoPartMsg" style="margin-top:8px"></p>
+      </section>
+      <section class="card">
+        <h2>④ 动态调价</h2>
+        <div class="grid2">
+          <label>需求价格弹性<input type="number" id="elasticity" step="0.1"></label>
+          <label>价格变动幅度<input type="number" id="price_change" step="0.01"></label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>⑤ 收益分配</h2>
+        <div class="prod-head" style="margin-bottom:6px">参与方 / 贡献份额 / 所属层 / 删除</div>
+        <div id="partyList"></div>
+        <div class="grid2" style="margin-top:8px">
+          <label>可分配收益(万元)<input type="number" id="profit_total" step="10"></label>
+          <label>实际可分配总额(万元)<input type="number" id="distAvail" step="10"></label>
+        </div>
+      </section>
+      <button class="btn primary" id="runBtn">▶ 一键测算</button>
+      <button class="btn ghost" id="snapshotBtn">📌 保存为对比方案</button>
+      <button class="btn ghost" id="versionBtn" title="把当前参数与结果存为一个版本，追踪定价方案迭代">💾 存为版本（迭代）</button>
+      <button class="btn ghost" id="resetBtn">↺ 恢复默认</button>
+      <p class="hint" style="margin-top:8px">💾 参数自动记忆；⚠ 数据校验会在状态栏提示异常。</p>
+    </aside>
+
+    <section class="results">
+      <div class="kpis" id="kpis"></div>
+      <div id="devBox" style="margin-top:10px;padding:10px 12px;background:rgba(37,99,235,.06);border-radius:8px;line-height:1.8;font-size:12.5px"></div>
+      <div class="sel-bar">
+        <span class="hint">🖱 悬停看图数值 ｜ 点击图例可隐藏系列 ｜ 点击柱子/扇区可跨图联动：</span>
+        <span id="selChips"></span>
+      </div>
+      <div class="chart-grid">
+        <div class="card chart"><div class="ch-head"><h3>图1 成本分摊对比</h3><button class="ex" data-cv="chartCost" data-title="图1 成本分摊对比">⛶</button></div><canvas id="chartCost"></canvas></div>
+        <div class="card chart"><div class="ch-head"><h3>图2 价值维度雷达图</h3><button class="ex" data-cv="chartRadar" data-title="图2 价值维度雷达图">⛶</button></div><canvas id="chartRadar"></canvas></div>
+        <div class="card chart"><div class="ch-head"><h3>图3 阶梯累进计费曲线</h3><button class="ex" data-cv="chartTier" data-title="图3 阶梯累进计费曲线">⛶</button></div><canvas id="chartTier"></canvas></div>
+        <div class="card chart"><div class="ch-head"><h3>图4 Shapley 收益分配</h3><button class="ex" data-cv="chartPie" data-title="图4 Shapley 收益分配">⛶</button></div><canvas id="chartPie"></canvas></div>
+        <div class="card" style="grid-column:1/-1"><div class="ch-head"><h3>表 分配稳定性与方案对照（分层 Shapley / 核仁 / CEA）</h3><span class="hint">核对分配是否落在博弈核内</span></div><div id="distBox"></div></div>
+        <div class="card" style="grid-column:1/-1"><div class="ch-head"><h3>表 发改价格〔2025〕65 号合规检查清单</h3><span class="hint">逐条对照，实时判定</span></div><div id="complianceBox"></div></div>
+        <div class="card chart"><div class="ch-head"><h3>图5 最高准许收入对 δ 的敏感性</h3><button class="ex" data-cv="chartSens" data-title="图5 敏感性分析">⛶</button></div><canvas id="chartSens"></canvas></div>
+        <div class="card chart"><div class="ch-head"><h3>图14 关键参数敏感性（龙卷风图 · ±20%）</h3><span class="hint">横条为组合收入相对变化</span></div><canvas id="chartTornado"></canvas></div>
+        <div class="card chart"><div class="ch-head"><h3>图8 成本结构（变动成本＋分摊共用成本）</h3><button class="ex" data-cv="chartStack" data-title="图8 成本结构">⛶</button></div><canvas id="chartStack"></canvas></div>
+        <div class="card chart" style="grid-column:1/-1"><div class="ch-head"><h3>表 价值系数与上限价</h3><span><button class="chip" id="copyTheta" style="padding:4px 12px">📋 复制表格</button> <button class="chip" id="csvTheta" style="padding:4px 12px">⬇ 导出CSV</button> <button class="chip" id="genReport" style="padding:4px 12px">📄 测算报告</button> <button class="chip" id="genReportDoc" style="padding:4px 12px">⬇ Word</button></span></div><div id="thetaTable"></div></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 政策沙盘 ============ -->
+<section class="tab-panel" id="tab-sandbox">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>🎛 参数沙盘</h2>
+        <p class="hint" style="margin-bottom:12px">拖动滑块，实时观察定价结果与最高准许收入变化——用于政策情景模拟与答辩互动。</p>
+        <label>风险补偿 δ：<b id="sbDeltaVal">4.0%</b><input type="range" id="sbDelta" min="0" max="6" step="0.5" value="4"></label>
+        <label style="margin-top:12px">组合赋权系数 α：<b id="sbAlphaVal">0.50</b><input type="range" id="sbAlpha" min="0" max="1" step="0.05" value="0.5"></label>
+        <label style="margin-top:12px">10年期国债收益率：<b id="sbRfVal">2.5%</b><input type="range" id="sbRf" min="1" max="5" step="0.1" value="2.5"></label>
+        <label style="margin-top:12px">价格变动幅度：<b id="sbDpVal">-5%</b><input type="range" id="sbDp" min="-20" max="20" step="1" value="-5"></label>
+        <button class="btn primary" id="sbApply">应用到工作台参数</button>
+      </section>
+      <section class="card">
+        <h2>实时结果</h2>
+        <div id="sbKpis" class="kpis" style="grid-template-columns:1fr 1fr;margin:0"></div>
+        <p class="hint" id="sbHint" style="margin-top:10px"></p>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="card chart" style="margin-bottom:16px"><div class="ch-head"><h3>图6 最高准许收入随 δ 变化（沙盘实时）</h3><button class="ex" data-cv="chartSand" data-title="图6 沙盘·敏感性">⛶</button></div><canvas id="chartSand"></canvas></div>
+      <div class="card chart"><div class="ch-head"><h3>图7 各产品上限价（沙盘实时）</h3><button class="ex" data-cv="chartSandBar" data-title="图7 沙盘·上限价">⛶</button></div><canvas id="chartSandBar"></canvas></div>
+      <div class="card" style="margin-top:16px">
+        <div class="ch-head"><h3>📈 多期收入预测（3 年）</h3><span class="hint">落实 65 号文“定期评估调整”</span></div>
+        <div class="grid2" style="margin-bottom:10px">
+          <label>用量年增长率(%)<input type="number" id="fc_q" step="1" value="15"></label>
+          <label>价格年调整幅度(%)<input type="number" id="fc_p" step="0.5" value="0"></label>
+        </div>
+        <div id="fcBox"></div>
+        <canvas id="chartForecast" style="margin-top:12px;height:260px"></canvas>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 行业基准 ============ -->
+<section class="tab-panel" id="tab-bench">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>🏛 行业基准库</h2>
+        <p class="hint" style="margin-bottom:10px">内置由公开制度与市场公开信息整理的行业参考值，<b>可随时编辑、增删、导入</b>，并一键套用到工作台。</p>
+        <label>选择行业<select id="benchSel"></select></label>
+        <div class="prod-head" style="margin-top:10px">基准值可编辑：名称 / 基准价(元·条) / 五维价值基准(1–5)</div>
+        <div id="benchEdit"></div>
+        <button class="btn ghost" id="benchAdd">＋ 新增行业</button>
+        <button class="btn primary" id="benchApply">⤵ 套用到工作台产品</button>
+        <div class="toolbar" style="margin-top:10px">
+          <button class="chip" id="benchExport">⬇ 导出基准库(CSV)</button>
+          <button class="chip" id="benchReset">↺ 重置基准库</button>
+        </div>
+        <label style="margin-top:8px">导入基准库（CSV/JSON）
+          <input type="file" id="benchFile" accept=".csv,.json,.txt">
+        </label>
+        <p class="hint" id="benchMsg" style="margin-top:8px"></p>
+      </section>
+      <section class="card">
+        <h2>🗺 地方定价模式库（2025–2026 最新）</h2>
+        <p class="hint" style="margin-bottom:10px">收录国家与各地已公开的公共数据授权运营定价模式与费率；点“套用阶梯”可将该地区阶梯档位与单价一键填入工作台。</p>
+        <div id="localBox" style="overflow-x:auto"></div>
+      </section>
+      <section class="card">
+        <h2>📊 实测价格参照（全国 316 条公共数据运营采购项目）</h2>
+        <p class="hint" style="margin-bottom:10px">
+          <b>口径提示：</b>本表为<b>项目承包价（元/项目）</b>，与左侧基准库的<b>数据产品单价（元/条）</b>并非同一口径，
+          仅用于项目规模与量级的合理性参照，<b>不可直接替代单价</b>。
+          数据来源：中国政府采购网及各省市公共资源交易中心公开中标公告（一手公告占 73%），检索整理日期 2026-09-28。
+        </p>
+        <div id="benchReal" style="overflow-x:auto"></div>
+      </section>
+      <section class="card">
+        <h2>数据来源说明</h2>
+        <p class="hint" style="line-height:1.8">
+          基准值依据公开发布的政策文件与市场公开信息整理，用于对标与灵敏度参考，<b>不代表官方定价</b>；实际应用请以当地主管部门发布的标准为准。所有数值均可在左侧直接修改。
+        </p>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="card chart" style="margin-bottom:16px"><div class="ch-head"><h3>图9 当前工作台数据 vs 所选行业基准（基准价）</h3><button class="ex" data-cv="chartBench" data-title="图9 行业对标">⛶</button></div><canvas id="chartBench"></canvas></div>
+      <div class="card"><div class="ch-head"><h3>偏离度明细</h3></div><div id="benchTable"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 情景扫描 ============ -->
+<section class="tab-panel" id="tab-scan">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>📈 情景扫描（自动寻优）</h2>
+        <p class="hint">对 δ × α 二维网格做批量测算，自动找出「保证合规、收入覆盖最高」的参数组合。</p>
+        <div class="grid2" style="margin-top:10px">
+          <label>δ 最小<input type="number" id="scD0" value="0" step="0.01"></label>
+          <label>δ 最大<input type="number" id="scD1" value="0.06" step="0.01"></label>
+          <label>α 最小<input type="number" id="scA0" value="0" step="0.1"></label>
+          <label>α 最大<input type="number" id="scA1" value="1" step="0.1"></label>
+          <label>每维步数<input type="number" id="scN" value="25" step="1" min="5" max="60"></label>
+          <label>优化目标<select id="scTarget">
+            <option value="rev">最大化组合收入（合规）</option>
+            <option value="ratio">最大化收入覆盖率 rev/R_max</option>
+          </select></label>
+        </div>
+        <button class="btn primary" id="scRun">▶ 开始扫描</button>
+        <p class="hint" id="scMsg" style="margin-top:8px">提示：步数越大越精细，25×25 通常毫秒级完成。</p>
+      </section>
+      <section class="card">
+        <h2>🏆 最优方案</h2>
+        <div id="scBest" class="hint">尚未扫描</div>
+        <button class="btn ghost" id="scApply">⤵ 套用最优参数到工作台</button>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="card chart" style="margin-bottom:16px"><div class="ch-head"><h3>图10 δ × α 扫描热力图（颜色＝目标值，灰色＝不合规）</h3></div><canvas id="chartScan" style="height:340px"></canvas></div>
+      <div class="card"><h3>Top 方案</h3><div id="scTable"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 方案对比 ============ -->
+<section class="tab-panel" id="tab-compare">
+  <div class="card">
+    <h2>📐 方案对比</h2>
+    <div class="toolbar">
+      <button class="chip" id="snapNow">📌 保存当前方案</button>
+      <button class="chip" id="cmpClear">🗑 清空</button>
+      <span class="hint">在工作台或沙盘测算后，把关键指标存档，最多对比 4 个方案。</span>
+    </div>
+    <div class="cmp-wrap" id="cmpBox"><div class="empty">还没有保存方案。到「定价工作台」点击“保存为对比方案”试试。</div></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <div class="ch-head"><h2>🗂 版本迭代</h2><span class="hint">每次调参后点工作台「💾 存为版本」，形成定价方案的迭代链：可回看、可载入、可加入对比</span></div>
+    <div id="versionsBox"></div>
+  </div>
+</section>
+
+<!-- ============ 模型检验 ============ -->
+<section class="tab-panel" id="tab-inspect">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>🔬 模型检验（Fama-MacBeth）</h2>
+        <p class="hint" style="margin-bottom:10px">对“期 × 产品”面板数据做<b>逐期截面回归 + 系数时序 t 检验</b>，检验各价值维度对价格的解释力是否显著——不只“算得出”，还能“检验得住”。</p>
+        <div class="toolbar" style="margin-bottom:10px">
+          <button class="chip" id="insLoadStd">📦 载入标准面板</button>
+          <button class="chip" id="insImportBtn">📥 导入面板 CSV</button>
+          <input type="file" id="insFile" accept=".csv,.txt" style="display:none">
+        </div>
+        <div class="grid2">
+          <label>观测数<input type="number" id="insN" value="0" readonly></label>
+          <label>期数 T<input type="number" id="insT" value="0" readonly></label>
+        </div>
+        <button class="btn primary" id="insRun">▶ 运行检验</button>
+        <p class="hint" id="insMsg" style="margin-top:8px">面板格式（CSV，含表头）：期, 产品, 价格, 数据质量, 稀缺性, 场景价值, 使用频次, 融合复杂度</p>
+      </section>
+      <section class="card">
+        <h2>检验结论</h2>
+        <div id="insConclusion" class="hint">尚未运行检验</div>
+      </section>
+      <section class="card">
+        <h2>🧪 GRS 联合检验</h2>
+        <div id="grsBox" class="hint">尚未运行检验</div>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="card chart" style="margin-bottom:16px"><div class="ch-head"><h3>图11 各价值维度系数的逐期估计（第一阶段）</h3><button class="ex" data-cv="chartFmSeries" data-title="图11 FM 系数时序">⛶</button></div><canvas id="chartFmSeries" style="height:300px"></canvas></div>
+      <div class="card chart" style="margin-bottom:16px"><div class="ch-head"><h3>图12 维度平均定价效应与显著性（第二阶段，95% CI）</h3><button class="ex" data-cv="chartFmBar" data-title="图12 维度显著性">⛶</button></div><canvas id="chartFmBar" style="height:290px"></canvas></div>
+      <div class="card"><div class="ch-head"><h3>表 检验结果</h3><span><button class="chip" id="insReport" style="padding:4px 12px">📄 检验报告</button> <button class="chip" id="insReportDoc" style="padding:4px 12px">⬇ Word</button></span></div><div id="insTable"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 数据资产入表 ============ -->
+<section class="tab-panel" id="tab-asset">
+  <div class="layout">
+    <aside class="panel-col">
+      <section class="card">
+        <h2>📒 数据资产入表测算</h2>
+        <p class="hint" style="margin-bottom:10px">依据财政部《企业数据资源相关会计处理暂行规定》（财会〔2023〕11号），测算数据资源<b>可资本化金额、摊销计划与对损益的影响</b>——定价之外，回答“这笔数据资产怎么入账”。</p>
+        <div class="grid2">
+          <label>数据采集成本(万元)<input type="number" id="ac_collect" step="10"></label>
+          <label>数据存储成本(万元)<input type="number" id="ac_store" step="10"></label>
+          <label>数据治理成本(万元)<input type="number" id="ac_govern" step="10"></label>
+          <label>加工开发成本(万元)<input type="number" id="ac_process" step="10"></label>
+          <label>研究阶段占比(费用化)<input type="number" id="ac_rd" step="0.05" min="0" max="1" value="0.3"></label>
+          <label>摊销年限(年)<input type="number" id="ac_years" step="1" min="1" value="3"></label>
+          <label>确认口径<select id="ac_type"><option value="0">无形资产</option><option value="1">存货</option></select></label>
+          <label>摊销方法<select id="ac_method"><option value="sl">直线法</option><option value="ddb">双倍余额递减法</option><option value="uop">工作量法</option></select></label>
+          <label>预计残值率<input type="number" id="ac_residual" step="0.01" min="0" max="0.9" value="0"></label>
+          <label>预计总工作量(万次)<input type="number" id="ac_totalunits" step="100" value="1000"></label>
+          <label>首年工作量(万次)<input type="number" id="ac_firstunits" step="10" value="300"></label>
+          <label>售价(万元，存货口径)<input type="number" id="ac_sale" step="1" value="0"></label>
+          <label>减值-公允价值(万元)<input type="number" id="ac_fv" step="10" value="0"></label>
+          <label>减值-处置费用(万元)<input type="number" id="ac_dcost" step="1" value="0"></label>
+          <label>减值-未来现金流(逗号分隔)<input type="text" id="ac_cfs" placeholder="40,50,60"></label>
+          <label>减值-折现率<input type="number" id="ac_rate" step="0.01" value="0.08"></label>
+          <label>　<button class="btn primary" id="acRun" style="width:100%">▶ 测算入表</button></label>
+        </div>
+        <p class="hint" style="margin-top:10px">资本化五项条件（任一不满足则全部费用化）：</p>
+        <div style="display:grid;gap:4px;font-size:12px;color:var(--muted)">
+          <p class="hint">五项条件默认未确认；请核对依据后逐项选择。本页为情景测算，不构成会计确认。</p>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ac_c1"> ① 完成并使用或出售在技术上具有可行性</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ac_c2"> ② 具有完成并使用或出售的意图</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ac_c3"> ③ 能证明其产生经济利益的方式</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ac_c4"> ④ 有足够的技术、财务等资源支持完成开发</label>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ac_c5"> ⑤ 开发阶段支出能够可靠计量</label>
+        </div>
+      </section>
+      <section class="card">
+        <h2>入表结论与合规提示</h2>
+        <div id="acConclusion" class="hint">尚未测算</div>
+      </section>
+      <section class="card">
+        <h2>📷 凭证照片导入与智能入账</h2>
+        <p class="hint" style="margin-bottom:8px">上传凭证照片（<b>仅本地预览，不上传服务器</b>），点击“AI 识别照片”自动识别票面文字（OCR，需联网），或手动输入票面文字；系统按关键词规则自动匹配会计科目、提取金额并生成记账凭证。</p>
+        <input type="file" id="vchFile" accept="image/*" multiple style="font-size:12px">
+        <div id="vchList" style="margin-top:10px;display:grid;gap:10px"></div>
+        <button class="btn primary" id="vchOcr" style="margin-top:10px">🔍 AI 识别照片（OCR）</button>
+        <button class="btn primary" id="vchRun" style="margin-top:10px">🧠 智能识别并生成分录</button>
+        <div class="toolbar" style="margin-top:8px">
+          <button class="chip" id="vchCopy">📋 复制台账</button>
+          <button class="chip" id="vchCsv">⬇ 导出台账(CSV)</button>
+          <button class="chip" id="vchClear">🗑 清空</button>
+        </div>
+        <p class="hint" id="vchMsg" style="margin-top:8px">可添加多张凭证。“AI 识别照片”内置 OCR 引擎（Tesseract.js，首次使用自动联网加载约 2–5 MB 中文语言包，之后走浏览器缓存），识别前自动对照片做放大、灰度与对比度拉伸预处理以提升准确率；离线环境可直接在票面文字框输入或粘贴文字，功能完整可用。</p>
+      </section>
+    </aside>
+    <section class="results">
+      <div class="kpis" id="acKpis"></div>
+      <div class="card chart" style="margin-top:16px"><div class="ch-head"><h3>图13 各年摊销额与账面价值</h3></div><canvas id="chartAsset"></canvas></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 摊销计划明细</h3><span class="hint">直线法（无形资产）</span></div><div id="acTable"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 自动生成会计分录</h3><span class="hint">按财会〔2023〕11号口径</span></div><div id="acEntries"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 报表影响与披露要点</h3></div><div id="acStatements"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 多期账务年表</h3><span class="hint">年初账面 → 摊销 / 减值 → 年末账面</span></div><div id="acLedger"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 减值测试测算过程</h3><span class="hint">可收回金额 = max(公允价值－处置费用, 未来现金流量现值)</span></div><div id="acImpair"></div></div>
+      <div class="card" style="margin-top:16px"><div class="ch-head"><h3>表 凭证台账与记账凭证</h3><span class="hint">借贷平衡校验</span></div><div id="vchTable"></div></div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 关于 ============ -->
+<section class="tab-panel" id="tab-about">
+  <div class="about-grid">
+    <div class="card">
+      <h2>作品简介</h2>
+      <p class="hint" style="font-size:12.5px;line-height:1.9">
+        本平台面向公共数据资源授权运营场景，将「成本基准＋价值调整」混合定价模型落地为一套可视化测算系统。
+        面向地方数据主管部门与授权运营机构，支持从数据产品登记到收益分配的全流程定价，内置政策情景沙盘、行业基准对标、情景扫描自动寻优与个性化偏好，
+        为破解公共数据“不会定价、难以调价、收益难分”提供可计算、可调价、可分配的工具支撑。
+      </p>
+      <h2 style="margin-top:16px">核心功能</h2>
+      <div class="feat"><span class="ico">💰</span><div><b>最高准许收入核定</b><p>R_max = 经营成本 + 准许利润 + 税金。</p></div></div>
+      <div class="feat"><span class="ico">⚖️</span><div><b>Shapley 成本分摊 / 收益分配</b><p>量化协同效应与“谁贡献谁受益”。</p></div></div>
+      <div class="feat"><span class="ico">📈</span><div><b>价值调整定价（AHP 可调）</b><p>五维权重可编辑，组合赋权 → 价值系数 θ → 上限价。</p></div></div>
+      <div class="feat"><span class="ico">🔎</span><div><b>情景扫描自动寻优</b><p>δ×α 网格扫描，热力图 + 最优方案推荐。</p></div></div>
+      <div class="feat"><span class="ico">🏛</span><div><b>行业基准对标</b><p>内置可编辑基准库，实时算偏离度。</p></div></div>
+      <div class="feat"><span class="ico">🔬</span><div><b>模型检验（Fama-MacBeth）</b><p>逐期截面回归＋系数时序 t 检验，检验价值维度的定价显著性，自动生成检验报告。</p></div></div>
+      <div class="feat"><span class="ico">🖥</span><div><b>数据大屏驾驶舱</b><p>指标归一化为 0–100 指数，四大类十二项整合展示，动态图表矩阵与实时时钟。</p></div></div>
+      <div class="feat"><span class="ico">📒</span><div><b>数据资产入表测算</b><p>依据财会〔2023〕11号测算可资本化金额、摊销计划与对损益的影响。</p></div></div>
+      <div class="feat"><span class="ico">🧠</span><div><b>记忆与偏好</b><p>自动记忆、历史记录、主题/配色/小数位。</p></div></div>
+      <div class="feat"><span class="ico">📦</span><div><b>内置真实算例</b><p>江西/福建/上海/湖南等公开定价机制算例，一键加载复现。</p></div></div>
+      <div class="feat"><span class="ico">🗂</span><div><b>版本迭代管理</b><p>保存定价方案版本链，回看、载入、对比演进。</p></div></div>
+    </div>
+    <div class="card">
+      <h2>使用说明</h2>
+      <div class="feat"><span class="ico">1️⃣</span><div><b>定价工作台</b><p>维护产品与参数（含五维权重）→ 一键测算。</p></div></div>
+      <div class="feat"><span class="ico">2️⃣</span><div><b>政策沙盘</b><p>拖滑块模拟政策情景。</p></div></div>
+      <div class="feat"><span class="ico">3️⃣</span><div><b>行业基准</b><p>选行业看偏离度，一键套用。</p></div></div>
+      <div class="feat"><span class="ico">4️⃣</span><div><b>情景扫描</b><p>批量试算 δ×α，自动推荐最优组合。</p></div></div>
+      <div class="feat"><span class="ico">5️⃣</span><div><b>🔬 模型检验</b><p>载入/导入面板数据 → Fama-MacBeth 与 GRS 检验 → 结论与检验报告。</p></div></div>
+      <div class="feat"><span class="ico">6️⃣</span><div><b>📒 数据资产入表</b><p>按财会〔2023〕11号测算可资本化金额与摊销计划。</p></div></div>
+      <div class="feat"><span class="ico">7️⃣</span><div><b>⚙ 设置</b><p>主题、默认页、小数位、配色、自动保存、历史、备份。</p></div></div>
+      <h2 style="margin-top:16px">🤖 AI 诊断助手</h2>
+      <p class="hint">页面不展示计算口径；如对指标口径、结果合理性或潜在问题有疑问，可生成诊断请求交给大模型处理（复制后粘贴给任意 AI 助手即可）。</p>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="chip" id="aiDiag">📋 生成诊断请求（含当前指标快照）</button>
+        <button class="chip" id="aiDiagTips">💡 常见问题清单</button>
+      </div>
+      <p class="hint" id="aiDiagMsg" style="margin-top:8px"></p>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">数衡 DataScale · 数据资产价值评估与融资服务平台 V3.18 · 挑战杯参赛作品演示系统</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-bar"><span id="modalTitle">图表</span><button id="modalClose">✕</button></div>
+    <canvas id="modalCanvas"></canvas>
+  </div>
+</div>
+
+<div class="modal" id="importModal">
+  <div class="modal-box" style="width:min(760px,94vw)">
+    <div class="modal-bar"><span>📥 一键导入数据</span><button id="importClose">✕</button></div>
+    <p class="hint" style="margin-bottom:10px">支持 <b>CSV 文件</b>、<b>Excel 复制粘贴</b>（制表符分隔）或 <b>JSON</b>。三步即可：下载模板 → 填数 → 导入。</p>
+    <input type="file" id="importFile" accept=".csv,.json,.txt">
+    <textarea id="importText" rows="8" placeholder="① 点击上方选择 CSV/JSON 文件，或&#10;② 直接在 Excel 里选中数据区复制，粘贴到这里……"></textarea>
+    <div class="toolbar" style="margin-top:12px">
+      <button class="chip" id="doImport">✅ 解析并导入</button>
+      <button class="chip" id="dlTemplate">⬇ 下载 CSV 模板</button>
+      <button class="chip" id="dlCurrent">📄 导出当前数据(CSV)</button>
+    </div>
+    <p class="hint" id="importMsg" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<div class="modal" id="settingsModal">
+  <div class="modal-box" style="width:min(760px,94vw)">
+    <div class="modal-bar"><span>⚙ 偏好设置与记忆</span><button id="settingsClose">✕</button></div>
+    <h3 style="margin-bottom:10px">个性化偏好</h3>
+    <div class="grid2">
+      <label>主题风格<select id="prefTheme"><option value="light">☀ 浅色</option><option value="dark">🌙 深色</option></select></label>
+      <label>启动默认页<select id="prefTab"><option value="workbench">定价工作台</option><option value="sandbox">政策沙盘</option><option value="bench">行业基准</option><option value="scan">情景扫描</option><option value="compare">方案对比</option></select></label>
+      <label>数值小数位<select id="prefDecimals"><option value="0">0 位</option><option value="1">1 位</option><option value="2">2 位</option><option value="3">3 位</option></select></label>
+      <label>图表配色<select id="prefPalette"><option value="blue">经典蓝</option><option value="teal">科技青</option><option value="warm">暖橙</option></select></label>
+    </div>
+    <label style="margin-top:10px;flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="prefAutoSave" style="width:auto"> 自动记忆工作台参数（下次打开自动恢复）</label>
+    <h3 style="margin:14px 0 8px">自定义默认参数（点「恢复默认」时套用）</h3>
+    <div class="grid3">
+      <label>风险补偿 δ<input type="number" id="prefDelta" step="0.01"></label>
+      <label>赋权系数 α<input type="number" id="prefAlpha" step="0.1"></label>
+      <label>国债收益率<input type="number" id="prefRf" step="0.001"></label>
+    </div>
+    <div class="toolbar" style="margin-top:14px">
+      <button class="chip" id="prefSave">💾 保存偏好</button>
+      <button class="chip" id="backupExport">⬇ 导出全部数据</button>
+      <button class="chip" id="backupImportBtn">⬆ 导入备份</button>
+      <button class="chip" id="memClear">🗑 清除全部记忆</button>
+      <input type="file" id="backupImport" accept=".json" style="display:none">
+    </div>
+    <h3 style="margin:16px 0 8px">📜 历史测算记录（本机保存，最多 20 条）</h3>
+    <div id="historyBox"><div class="empty">暂无记录——点工作台「一键测算」后自动记录</div></div>
+    <p class="hint" id="settingsMsg" style="margin-top:10px"></p>
+  </div>
+</div>
+
+<script src="/static/engine.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/screen.js"></script>
+<script src="/static/backend_bridge.js"></script>
+<script src="/static/workflow.js"></script>
+<script src="/static/analysis_forms.js"></script>
+<script src="/static/delivery.js"></script>
+<script src="/static/project_analysis.js"></script>
+<link rel="stylesheet" href="/static/agent_workspace/style.css">
+<script src="/static/agent_workspace/workspace.js"></script>
+</body>
+</html>

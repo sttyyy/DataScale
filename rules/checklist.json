@@ -1,0 +1,12 @@
+{
+  "version": "dd-checklist-2026-10-09.1",
+  "scope": "原型内部核验清单，规则通过不代表法律合规、会计确认或授信批准",
+  "rules": [
+    {"id":"RIGHTS-01","title":"数据来源及经营授权完整","required_kinds":["source","authorization"],"source":"项目建设方案第03、09章","applicability":"全部融资尽调项目"},
+    {"id":"TERM-01","title":"授权有效期覆盖收益期","source":"项目建设方案第10章","applicability":"收益法启用时"},
+    {"id":"INCOME-01","title":"净收益与合同及成本说明可追溯","required_kinds":["income","cost"],"source":"项目建设方案第10章","applicability":"收益法启用时"},
+    {"id":"MARKET-01","title":"市场法必须有可比材料","required_kinds":["comparable"],"source":"项目建设方案第10章","applicability":"市场法启用时"},
+    {"id":"PUBLIC-01","title":"公共数据收费适用对象需人工核验","source":"https://www.ndrc.gov.cn/xwdt/tzgg/202501/t20250120_1395800_ext.html","document_version":"发改价格〔2025〕65号","checked_on":"2026-10-09","applicability":"公共数据授权运营服务；企业资产估值不自动套用","summary":"公共数据运营服务费按适用程序与收费标准核验；本期项目工作流仅开放企业自营数据产品"},
+    {"id":"ACCOUNT-01","title":"会计条件逐项人工确认","source":"https://www.mof.gov.cn/bd/mhwzzxly/hjs/202308/t20230822_3903424.htm","checked_on":"2026-10-09","applicability":"会计确认辅助分析","summary":"应依据业务实质与适用会计准则判断，原型不作自动确认"}
+  ]
+}

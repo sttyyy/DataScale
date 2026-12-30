@@ -1,0 +1,27 @@
+{
+  "id": "scenario_analysis",
+  "title": "情景分析",
+  "version": "2.0.0",
+  "roles": [
+    "admin",
+    "reviewer"
+  ],
+  "tools": [
+    "get_analysis_readiness",
+    "run_analysis_modules",
+    "read_analysis_results",
+    "collaborate_specialists",
+    "read_project_evidence",
+    "search_project_rules",
+    "read_saved_results",
+    "read_verified_handoffs"
+  ],
+  "applicability": "已有公共定价及扫描或沙盘范围",
+  "human_gates": [
+    "参数采用",
+    "人工复核",
+    "报告交付"
+  ],
+  "inputs": "本项目当前材料、输入版本及所选模块",
+  "outputs": "候选或保存的结果ID与已核验专业交接"
+}
